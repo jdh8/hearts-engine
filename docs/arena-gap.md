@@ -652,6 +652,20 @@ and the refused shots were the ones its defenders break.  It is
 model of the field's defence, not strength.  Whether it earns a confirm
 is `s3-bar1-rstop`'s question, since v3 already carries `rstop`.
 
+**Result, `s3-bar1-rstop` (2026-11-29): fails — nothing left over v3.**
+`B,rstop=true,bar=1 − B,rstop=true`, same blocks:
+
+| | `win` | `rank` | `not-last` | `points` | `moons` |
+| --- | --- | --- | --- | --- | --- |
+| `bar=1` over `rstop` | −0.0057 ± 0.0025 (−2.3 SE) | −0.012 ± 0.006 (−2.2 SE) | −0.000 ± 0.002 (−0.1 SE) | −0.068 ± 0.016 (−4.2 SE) | −0.0041 ± 0.0003 |
+
+`rstop` already declines the shots stopper-keeping defenders break
+(+0.050 `win` alone, against the bar's +0.042), so the bar on top only
+refuses moons that land.  The first run's pass earns no confirm: the
+bar is a weaker copy of what v3 ships, and its plain-field leg (P2) is
+already −12.9 SE.  `arena/` leaves the bar unset; `moon_bar` stays as a
+default-0.5 knob.
+
 ### P6 — the clean-room behaviours
 
 Built from [clean-room-spec.md](clean-room-spec.md) and this repository

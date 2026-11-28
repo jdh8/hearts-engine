@@ -106,7 +106,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `bar=1` at `mc:1024` win-only against three `mc:128,def=4,stop=true`,
   2000 game blocks, seed 21, paired: `win` +0.042±0.004 (+9.9 SE),
   `points` +0.50 a deal, moons −0.002 — the mirror of its −12.9 SE on
-  plain `mc:128`, so like `rstop` it models the field.
+  plain `mc:128`, so like `rstop` it models the field.  Over `rstop`
+  (v3's build) it loses: `win` −0.006±0.003 (−2.3 SE), `points` −0.07
+  a deal (−4.2 SE), moons −0.004 — so `arena/` leaves the bar unset and
+  no confirm is run.
 - `arena/` turns on `rollout_stoppers` (v3 of the Hearts Bot Arena
   entry), as the site test of a knob the local fields disagree about.
   Stopper-keeping defenders make a shoot world dearer — at the old
