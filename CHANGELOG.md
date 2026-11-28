@@ -102,6 +102,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   default; arena `lowh=N`) is the experiment that needed it — the pass
   gives its last slot to a heart of rank `N` or lower — queued as P5
   stage 3 beside the moon bar's re-price; it is deleted if it fails.
+- **Arena-gap P5 stage 3, the bar on the instrument (2026-11-29).**
+  `bar=1` at `mc:1024` win-only against three `mc:128,def=4,stop=true`,
+  2000 game blocks, seed 21, paired: `win` +0.042±0.004 (+9.9 SE),
+  `points` +0.50 a deal, moons −0.002 — the mirror of its −12.9 SE on
+  plain `mc:128`, so like `rstop` it models the field.
 - `arena/` turns on `rollout_stoppers` (v3 of the Hearts Bot Arena
   entry), as the site test of a knob the local fields disagree about.
   Stopper-keeping defenders make a shoot world dearer — at the old

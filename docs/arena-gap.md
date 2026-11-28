@@ -638,6 +638,20 @@ confirm (and `lowh` to a plain-`mc:128` leg, as `rstop` had).  For
 not this mechanism.  Short of the gate: the bar stays unset in `arena/`,
 `low_heart` and its arena key are deleted, and the null is written here.
 
+**Result, `s3-bar1` (2026-11-29): passes the screen.**  `bar=1 − B`,
+2,000 blocks, seed 21, paired:
+
+| | `win` | `rank` | `not-last` | `points` | `moons` |
+| --- | --- | --- | --- | --- | --- |
+| `bar=1` | +0.0419 ± 0.0042 (+9.9 SE) | +0.140 ± 0.010 (+13.4 SE) | +0.044 ± 0.004 (+10.3 SE) | +0.496 ± 0.032 (+15.7 SE) | −0.0022 ± 0.0005 |
+
+The instrument already holds our moons at 0.015 a hand, so the bar
+refuses almost nothing that lands (−0.002, against −0.028 on `mc:128`)
+and the refused shots were the ones its defenders break.  It is
+`rstop`'s signature: +9.9 SE here, −12.9 SE on plain `mc:128` (P2) — a
+model of the field's defence, not strength.  Whether it earns a confirm
+is `s3-bar1-rstop`'s question, since v3 already carries `rstop`.
+
 ### P6 — the clean-room behaviours
 
 Built from [clean-room-spec.md](clean-room-spec.md) and this repository
