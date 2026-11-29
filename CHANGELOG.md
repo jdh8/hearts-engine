@@ -99,6 +99,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   other three seats completed per round, with its paired delta under
   `--ab`.  It is the column arena-gap P1 owed before feeding could be
   priced again.
+- **Arena-gap v3 census (2026-11-30).**  Over 1,500 v3 games replayed
+  through the shipped wasm (14,344 hands, none diverged) the bot starts
+  a shot on 1.4% of hands and lands 46.7% of them (93 of 199), where v2
+  started one on 5.4% and landed 21.0%.  The realized margin is
+  +2.9±1.6 points a shot, from −7.3±0.7, and the bot completes as many
+  moons as before (0.0135 a hand against 0.0140), half of them now
+  unplanned.  Tables in docs/arena-gap.md.
 - **Arena-gap P5 stage 3, a low heart in the pass: null (2026-11-29).**
   An experimental pass knob gave the pass's last slot to a heart of
   rank 9 or lower.  At `mc:1024` win-only against three

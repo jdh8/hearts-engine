@@ -860,9 +860,56 @@ did not stop moons against us.  What it did was cut our own: fewer
 moons, and fewer points on hands nobody shot.  A failed shot counts as
 a plain hand, so the second drop is probably the first one in
 disguise: fewer shots started, fewer of them failing.  The v3 census
-(1,500 games, replayed through the shipped wasm `16c8daff…`; pueue
-`census-v3` → `ab-results/arena-census-v3/report.txt`) checks that
-against v2's 5.4% started and 21.0% landed.
+below checks that against v2's 5.4% started and 21.0% landed.
+
+**v3 census (read 2026-11-30): the shot leak is closed.**  The 1,500
+most recent v3 games (60,010–63,178, 14,344 hands), replayed through
+the shipped wasm `16c8daff…` with no divergence, beside P0's 1,500 v2
+games:
+
+| | v2 | v3 |
+| --- | ---: | ---: |
+| hands with a shot started in play | 796 (5.4%) | 199 (1.4%) |
+| … completed | 167 (21.0%) | 93 (46.7%) |
+| … failed, mean points taken | 19.0 | 19.6 |
+| … started on tricks 1–3, completed | 86 of 471 (18%) | 12 of 31 (39%) |
+| margin a shot (`mean(others) − own`) | −7.3 ± 0.7 | +2.9 ± 1.6 |
+| … summed, a game | −3.9 | +0.4 |
+| shoot passes chosen | 399 (2.7%) | 4 |
+| moons completed with no shot logged | 38 | 100 |
+| own moons, all | 205 (0.0140) | 193 (0.0135) |
+
+The reading above holds: a quarter as many shots, and they land more
+than twice as often — past the 40% break-even, so shooting no longer
+costs points.  The moons did not go with the shots.  Half of them now
+come on hands where no shoot candidate was ever chosen, the ordinary
+line running into a moon the stopper-keeping worlds would not promise.
+The shoot pass is gone outright (4 in 14,344 hands).
+
+The share is informative below unanimity now, which it was not for v2
+(17.0% at 50–99%, flat above 70%):
+
+| in-world share | shots | completed | margin a shot |
+| --- | ---: | ---: | ---: |
+| 50–90% | 123 | 41 (33%) | −3.3 ± 2.0 |
+| 90–100% | 76 | 52 (68%) | +12.8 ± 2.3 |
+
+The low band still loses points, at 1.7 SE on 123 shots — too few to
+set a bar by, and `bar=1` over `rstop` lost `win` by 2.3 SE on the
+instrument (stage 3), so nothing is queued on it.
+
+The sample straddles a change of field.  Every game after 61,302 (564
+of the 1,500) seats one of three bots entered since — HeartsNet,
+Expert1986, Conservative1986, the last two rated 2175 and 2061 — and
+there we win 27.8% and complete a moon on 0.0175 of hands, against
+22.6% and 0.0110 in the 936 games before (the table above's 0.0110).
+Shots land 44 of 82 after and 49 of 117 (42%) before, so the verdict
+does not rest on the new bots.
+
+```console
+python3 scripts/arena-census.py fetch  ab-results/arena-census-v3 --version 3 --limit 1500
+python3 scripts/arena-census.py replay ab-results/arena-census-v3 ab-results/arena-census-v3/bot.wasm
+```
 
 B3 is also P5's second knob: `mc:128,stop=true` in the field slots is
 the sweep to run if no trigger reaches the stage 2 gate.  A 150-deal
