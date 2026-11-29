@@ -258,7 +258,8 @@ every bot on the board.  It is a different mechanism from a penalty on
 top cards and was to get its own arm only if P1's knob showed the field
 can price feeding at all.  The knob did not show that, so the arm stayed
 unqueued until the field was calibrated: it is P5 stage 3's `lowh` run,
-with the moons-against column it needed.
+with the moons-against column it needed — and it read null there
+(2026-11-29), `against` not falling at all.
 
 ### P2 — the moon bar against real defenders
 
@@ -595,7 +596,7 @@ rows, and our row is the gate; and our `win` is unmoved by `stop=true`
 since a field that takes point tricks to stop every shot pays for it in
 placings — prefer the mildest stop field that passes.
 
-**Stage 3: queued (2026-11-28).**  P2's bar and P1's second arm, against
+**Stage 3: read (queued 2026-11-28, read 2026-11-29).**  P2's bar and P1's second arm, against
 the instrument:
 
 ```console
@@ -613,8 +614,9 @@ scripts/queue-ab.sh s3-lowh9      --games 2000 --seed 21 --ab $B,lowh=9 $B $F
   second says whether anything is left for it over v3.
 - *P1's knob is gone* (never committed), so its re-price is the arm P1
   left untried: one low heart in the pass.  `HeuristicConfig::low_heart`
-  (doc-hidden, default 0; arena `lowh=N`, a pass knob, so it reaches the
-  rollout opponents and the incoming-pass likelihood as `feed` did):
+  (doc-hidden, default 0; arena `lowh=N`, a pass knob, so it reached the
+  rollout opponents and the incoming-pass likelihood as `feed` did;
+  deleted after the result below, last present at 9fff96a):
   when the greedy pass holds no heart of rank `N` or lower and the hand
   does, the highest such heart is committed and the other two cards are
   chosen from the rest; a pass whose third card is a spade honour is left
@@ -665,6 +667,26 @@ refuses moons that land.  The first run's pass earns no confirm: the
 bar is a weaker copy of what v3 ships, and its plain-field leg (P2) is
 already −12.9 SE.  `arena/` leaves the bar unset; `moon_bar` stays as a
 default-0.5 knob.
+
+**Result, `s3-lowh9` (2026-11-29): null — the knob is deleted.**
+`B,lowh=9 − B`, 2,000 blocks, seed 21, paired (baseline `win` 0.286,
+`moons` 0.015, `against` 0.066):
+
+| | `win` | `rank` | `not-last` | `points` | `moons` | `against` |
+| --- | --- | --- | --- | --- | --- | --- |
+| `lowh=9` | +0.0017 ± 0.0063 (+0.3 SE) | +0.015 ± 0.015 (+1.0 SE) | −0.002 ± 0.006 (−0.4 SE) | −0.031 ± 0.043 (−0.7 SE) | −0.0038 ± 0.0005 (−7.5 SE) | +0.0022 ± 0.0011 (+2.0 SE) |
+
+Both halves of the gate fail.  `win` is flat, and `against` — the
+column the arm was built to move — does not fall: it rises by 2 SE.
+The one thing the rule does move is our own moons, down a quarter.  So
+on this field a low heart in the pass does not stop the recipient
+shooting; the site's halving (5.4% → 2.6%) is a correlation across
+passes the rule does not reproduce by forcing the card in.  The cost
+is smaller than the probes' (−0.03 `points` here, −0.38 at `mc:64` on
+`greedy`), so the rule is harmless and useless alike.  No confirm and
+no plain-field leg;
+`low_heart` and `lowh` are removed from the source, and P1 is closed on
+both arms.  The `against` column stays.
 
 ### P6 — the clean-room behaviours
 
@@ -852,7 +874,7 @@ tricks: watch `win`.
 
 P0 → P2's calibration step (cheap, and the bigger leak) beside P1's two
 screens → confirm or delete P1 → P2's rule (failed locally, 2026-11-25)
-→ P5 stages 0–1 (done) → P5 stages 2–4 (stage 3 queued) → P4, with
+→ P5 stages 0–1 (done) → P5 stages 2–4 (stage 3 done: nothing to ship) → P4, with
 the owner's leave, as the confirm → P3.  A new version resets the site
 rating and takes about a thousand games to settle, so changes are batched:
 nothing was to be re-uploaded before P5 stage 5.  P6's `rstop` jumps

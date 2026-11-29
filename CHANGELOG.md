@@ -98,10 +98,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The arena example reports a sixth column, `against`: the moons the
   other three seats completed per round, with its paired delta under
   `--ab`.  It is the column arena-gap P1 owed before feeding could be
-  priced again.  `HeuristicConfig::low_heart` (doc-hidden, off by
-  default; arena `lowh=N`) is the experiment that needed it — the pass
-  gives its last slot to a heart of rank `N` or lower — queued as P5
-  stage 3 beside the moon bar's re-price; it is deleted if it fails.
+  priced again.
+- **Arena-gap P5 stage 3, a low heart in the pass: null (2026-11-29).**
+  An experimental pass knob gave the pass's last slot to a heart of
+  rank 9 or lower.  At `mc:1024` win-only against three
+  `mc:128,def=4,stop=true`, 2000 game blocks, seed 21, paired: `win`
+  +0.002±0.006 (+0.3 SE), `points` −0.03 a deal (−0.7 SE), own moons
+  −0.004 (−7.5 SE), and `against` +0.002±0.001 (+2.0 SE) — the moons
+  it was meant to stop did not fall.  The knob is deleted and never
+  shipped.
 - **Arena-gap P5 stage 3, the bar on the instrument (2026-11-29).**
   `bar=1` at `mc:1024` win-only against three `mc:128,def=4,stop=true`,
   2000 game blocks, seed 21, paired: `win` +0.042±0.004 (+9.9 SE),
