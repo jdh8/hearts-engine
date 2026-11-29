@@ -896,7 +896,17 @@ The share is informative below unanimity now, which it was not for v2
 
 The low band still loses points, at 1.7 SE on 123 shots — too few to
 set a bar by, and `bar=1` over `rstop` lost `win` by 2.3 SE on the
-instrument (stage 3), so nothing is queued on it.
+instrument (stage 3).  The census's own cut is priced all the same
+(queued 2026-11-30), on `s3-bar1-rstop`'s blocks so the two bars read
+as one dose-response:
+
+```console
+f="mc:128,def=4,stop=true"; F="$f $f $f"; B="mc:1024,win=true,rstop=true"
+scripts/queue-ab.sh s3-bar09-rstop --games 2000 --seed 21 --ab $B,bar=0.9 $B $F
+```
+
+Gate: `win` ≥ +2 SE earns a 6,000-block confirm at seed 22; anything
+less leaves the bar unset.
 
 The sample straddles a change of field.  Every game after 61,302 (564
 of the 1,500) seats one of three bots entered since — HeartsNet,
