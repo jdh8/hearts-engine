@@ -125,6 +125,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   −0.004 (−7.5 SE), and `against` +0.002±0.001 (+2.0 SE) — the moons
   it was meant to stop did not fall.  The knob is deleted and never
   shipped.
+- **Arena-gap, `bar=0.9` over `rstop`: null (2026-11-30).**  The v3
+  census's own cut (shots at a 50–90% in-world share lose points on the
+  site), at `mc:1024` win-only with `rstop` against three
+  `mc:128,def=4,stop=true`, 2000 game blocks, seed 21, paired: `win`
+  −0.002±0.002 (−0.9 SE), `points` −0.02 a deal (−1.5 SE), own moons
+  −0.002 (−8.6 SE).  With `bar=1`'s −2.3 SE on the same blocks the
+  dose-response only goes down, so `arena/` leaves the bar unset and no
+  confirm is run.
 - **Arena-gap P5 stage 3, the bar on the instrument (2026-11-29).**
   `bar=1` at `mc:1024` win-only against three `mc:128,def=4,stop=true`,
   2000 game blocks, seed 21, paired: `win` +0.042±0.004 (+9.9 SE),

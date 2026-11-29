@@ -911,9 +911,8 @@ The share is informative below unanimity now, which it was not for v2
 
 The low band still loses points, at 1.7 SE on 123 shots — too few to
 set a bar by, and `bar=1` over `rstop` lost `win` by 2.3 SE on the
-instrument (stage 3).  The census's own cut is priced all the same
-(queued 2026-11-30), on `s3-bar1-rstop`'s blocks so the two bars read
-as one dose-response:
+instrument (stage 3).  The census's own cut is priced all the same,
+on `s3-bar1-rstop`'s blocks so the two bars read as one dose-response:
 
 ```console
 f="mc:128,def=4,stop=true"; F="$f $f $f"; B="mc:1024,win=true,rstop=true"
@@ -922,6 +921,23 @@ scripts/queue-ab.sh s3-bar09-rstop --games 2000 --seed 21 --ab $B,bar=0.9 $B $F
 
 Gate: `win` ≥ +2 SE earns a 6,000-block confirm at seed 22; anything
 less leaves the bar unset.
+
+**Result, `s3-bar09-rstop` (2026-11-30): null — the bar stays unset.**
+`B,bar=X − B`, 2,000 blocks, seed 21, paired (baseline `win` 0.335,
+`moons` 0.015, `against` 0.068); the `bar=1` row is stage 3's, on the
+same blocks:
+
+| | `win` | `rank` | `not-last` | `points` | `moons` | `against` |
+| --- | --- | --- | --- | --- | --- | --- |
+| `bar=0.9` over `rstop` | −0.0018 ± 0.0021 (−0.9 SE) | −0.002 ± 0.005 (−0.3 SE) | +0.002 ± 0.002 (+1.1 SE) | −0.021 ± 0.014 (−1.5 SE) | −0.0024 ± 0.0003 (−8.6 SE) | +0.0001 ± 0.0003 (+0.3 SE) |
+| `bar=1` over `rstop` | −0.0057 ± 0.0025 (−2.3 SE) | −0.012 ± 0.006 (−2.2 SE) | −0.000 ± 0.002 (−0.1 SE) | −0.068 ± 0.016 (−4.2 SE) | −0.0041 ± 0.0003 (−12.4 SE) | — |
+
+The dose-response runs one way: the higher the bar, the more moons
+refused and the more `win` and `points` given up.  On the instrument
+the 50–90% shots the census prices at −3.3 a shot are worth about
+nothing, not a loss, so the cut has no local support and no confirm is
+run.  The census hint stays a hint (1.7 SE on 123 shots); the lever
+over `rstop` is not the bar.
 
 The sample straddles a change of field.  Every game after 61,302 (564
 of the 1,500) seats one of three bots entered since — HeartsNet,
