@@ -18,11 +18,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
     # Both crates depend on hearts from crates.io, so a plain checkout is
     # enough — no sibling hearts checkout is needed.
@@ -40,5 +37,16 @@ jobs:
     - uses: actions/upload-pages-artifact@v5
       with:
         path: web/_site
+
+  # A separate job, as in GitHub's starter workflow: deploy-pages in the
+  # uploading job sometimes listed the run's artifacts before the fresh
+  # upload showed up ("No artifacts named github-pages"), 4 of 40 runs.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
     - id: deployment
       uses: actions/deploy-pages@v5

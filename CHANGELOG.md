@@ -95,6 +95,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Internal
 
+- The Pages workflow deploys from its own job after the build job, as in
+  GitHub's starter workflow.  Deploying in the uploading job raced the
+  artifact listing ("No artifacts named github-pages") in 4 of 40 runs.
 - The arena example reports a sixth column, `against`: the moons the
   other three seats completed per round, with its paired delta under
   `--ab`.  It is the column arena-gap P1 owed before feeding could be
