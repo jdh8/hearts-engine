@@ -13,9 +13,9 @@
 # VS Code config
 /.vscode/
 
-# .NET build output of the tournament shim
-/tournament/CfrShim/bin/
-/tournament/CfrShim/obj/
+# .NET build output of the tournament shims
+/tournament/*/bin/
+/tournament/*/obj/
 
 # Claude and AI context
 /.claude/*

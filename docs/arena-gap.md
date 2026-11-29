@@ -31,7 +31,9 @@ proposals died on `rank` with `win` flat or ahead.
 the gate for everything a library user gets; a change that wins on `win`
 alone ships behind `MonteCarloBot::win_only` or in `arena/`, the way the
 win-only payoff did.  No modeling of other authors' bots beyond what
-their public games show.
+their public games show — and, since 2026-11-30, what an author has
+published as source: Killer Hearts is a local field (see Instruments),
+never a rollout opponent.
 
 ## The record
 
@@ -142,6 +144,19 @@ rating (2320 → 2327).
 - **The `mc:128` field** — unlike `greedy`, it shoots (about 5.5% of
   rounds a seat), so it can price a pass that feeds a shooter.  It is
   still a far softer defence than the site's.
+- **The `kh` field** (2026-11-30) — Killer Hearts itself, from the C#
+  port Brian Berns publishes under GPL-3.0, behind
+  `tournament/KhShim` (rules, limits and protocol in
+  [tournament/README.md](../tournament/README.md)).  The site rates its
+  entry 2440 against our 2383.  It is the only local field that is
+  nobody's knob on our own bot, which is what `rstop` could not be read
+  against: the instrument below is `mc:128` with `stop=true`, and `rstop`
+  won there by 17.7 SE and lost to plain `mc:128` by 11.0.  Four `kh`
+  seats complete a moon on 0.035–0.041 of rounds a seat (300 and 40 game
+  blocks), the site's field on 0.040, the instrument's on 0.021–0.024.
+  It is deterministic and costs almost nothing beside a search.  One
+  opponent of fifteen, a version behind the site's: a second leg for a
+  verdict, not a gate.
 - **Practice games** (`POST /api/practice`, needs the API key) — seat a
   draft against other authors' live bots at a chosen seed.  The only
   paired A/B against the real field, and it runs on someone else's server:
@@ -927,6 +942,44 @@ smoke run of `stop=true` (not a verdict) read `points` +2.0 SE and
 `win` −3.3 SE, the direction to expect of a defence that takes point
 tricks: watch `win`.
 
+### P7 — a field we did not build
+
+Every verdict since P5 was read on `mc:128,def=4,stop=true`: our own bot,
+with the knob under test's sibling switched on in the field.  `rstop`
+showed what that costs — +17.7 SE there, −11.0 SE against plain `mc:128`,
+and only the site could say which (+1.8 SE, unpaired, over a field that
+changed underneath it).  The `kh` field (Instruments) is the first leg
+that owes nothing to our code.
+
+Its first run is `rstop`'s missing leg, v3's search against v2's on three
+Killer Hearts, on the blocks of every other seed-21 run (queued
+2026-11-30):
+
+```console
+B="mc:1024,win=true"
+KH_SHIM="$HOME/.dotnet/dotnet $PWD/tournament/KhShim/bin/Release/net10.0/KhShim.dll" \
+  scripts/queue-ab.sh kh-rstop --games 2000 --seed 21 --ab $B,rstop=true $B kh kh kh
+```
+
+Read, as declared before the run:
+
+- `win` ≥ +2 SE — `rstop` is strength against a defender that is not
+  ours; the instrument's sign was right and plain `mc:128`'s was the
+  artefact.  `kh` then becomes the second leg of every later A/B.
+- `win` ≤ −2 SE — it sides with plain `mc:128`, against the site; v3's
+  gain there needs another explanation before anything is built on it.
+- in between — this field does not see the knob; keep the instrument.
+
+The baseline row is a calibration in its own right: `win`, `moons` and
+`against` for `mc:1024,win=true` beside v2's site targets (0.213, 0.0147,
+0.040 a seat).  Three Killer Hearts are not the site's table, so a miss
+there is information about the field, not a failure.
+
+If the leg reads, the next thing to price here is the one this campaign
+never could: the pass.  Both anti-feed arms (P1's penalty and stage 3's
+low heart) were nulls against fields that shoot half as often as the
+site's.
+
 ## Sequencing
 
 P0 → P2's calibration step (cheap, and the bigger leak) beside P1's two
@@ -935,4 +988,6 @@ screens → confirm or delete P1 → P2's rule (failed locally, 2026-11-25)
 the owner's leave, as the confirm → P3.  A new version resets the site
 rating and takes about a thousand games to settle, so changes are batched:
 nothing was to be re-uploaded before P5 stage 5.  P6's `rstop` jumps
-that queue as v3 (2026-11-28), because only the site can read it.
+that queue as v3 (2026-11-28), because only the site can read it.  P7's
+Killer Hearts leg (2026-11-30) is the local stand-in for that reading
+while P4 waits on the owner.

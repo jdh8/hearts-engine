@@ -19,11 +19,15 @@
 //! error, and they can be played in parallel.
 
 use anyhow::{Context as _, Result, bail};
-use hearts_engine::hearts::{Game, PassDirection, RoundResult, Rules};
-use hearts_engine::{HeuristicBot, HeuristicConfig, MonteCarloBot, Strategy, Table};
+use hearts_engine::hearts::{Card, Game, Hand, PassDirection, Rank, RoundResult, Rules, Suit};
+use hearts_engine::{HeuristicBot, HeuristicConfig, MonteCarloBot, Strategy, Table, View};
 use rand::SeedableRng;
 use rand::rngs::StdRng;
 use rayon::prelude::*;
+use std::cell::RefCell;
+use std::fmt::Write as _;
+use std::io::{BufRead as _, BufReader, Write as _};
+use std::process::{ChildStdin, ChildStdout, Command, Stdio};
 use std::time::Instant;
 
 /// SplitMix64's stride, decorrelating adjacent seeds (as in `examples/tune.rs`).
@@ -63,7 +67,9 @@ struct Config {
 fn usage() {
     println!(
         "Usage: arena [--blocks N | --games N] [--seed N] [--ab SPEC] [--csv] [BOT BOT BOT BOT]\n\
-         BOT is greedy[:V,H,G[,knob=value...]], newbie or mc[:samples[,knob=value...]].\n\
+         BOT is greedy[:V,H,G[,knob=value...]], newbie, mc[:samples[,knob=value...]] or kh.\n\
+         kh is Killer Hearts behind tournament/KhShim (see tournament/README.md);\n\
+         KH_SHIM overrides the command that starts the shim.\n\
          greedy:V,H,G sets void_weight,heart_weight,spade_guards positionally;\n\
          both specs then take named pass knobs void/heart/guards/two/insure/loser,\n\
          two being the flat bonus for passing the forced 2♣ lead, insure\n\
@@ -279,12 +285,150 @@ fn make_bot(spec: &str, deal_seed: u64, slot: usize) -> Result<Box<dyn Strategy>
             ))
         }
         "newbie" => bail!("newbie does not take a suffix"),
+        "kh" if suffix.is_none() => Ok(Box::new(KillerHearts)),
         other => {
             bail!(
                 "unknown bot {other:?} \
-                 (greedy[:V,H,G[,knob=value]] | newbie | mc[:samples[,knob=value]])"
+                 (greedy[:V,H,G[,knob=value]] | newbie | mc[:samples[,knob=value]] | kh)"
             )
         }
+    }
+}
+
+/// Killer Hearts, Gerald Berns' rule-based program, through the `KhShim`
+/// subprocess of `tournament/`.  Deterministic, so it needs no seed.
+struct KillerHearts;
+
+thread_local! {
+    /// The shim is stateless, so every `kh` seat a worker thread plays
+    /// shares one process; it exits when this one closes its stdin.
+    static KH_SHIM: RefCell<Option<(ChildStdin, BufReader<ChildStdout>)>> =
+        const { RefCell::new(None) };
+}
+
+/// Killer Hearts' card number: `4 * (rank - 2) + suit`, suits in the
+/// order spades, hearts, clubs, diamonds.
+fn kh_code(card: Card) -> u8 {
+    4 * (card.rank.get() - 2) + [2, 3, 1, 0][card.suit as usize]
+}
+
+fn kh_card(code: u8) -> Card {
+    Card {
+        suit: [Suit::Spades, Suit::Hearts, Suit::Clubs, Suit::Diamonds][usize::from(code % 4)],
+        rank: Rank::new(code / 4 + 2),
+    }
+}
+
+impl KillerHearts {
+    /// One request line, up to and including the dealt hand.  Killer
+    /// Hearts seats run West, North, East, South, one on from ours, and
+    /// its pass directions are numbered as `PassDirection` is.
+    fn request(view: &View<'_>, kind: &str, dealt: Hand) -> String {
+        let me = (view.seat() as usize + 1) % 4;
+        let mut scores = [0; 4];
+        for (offset, score) in view.game_scores().into_iter().enumerate() {
+            scores[(me + offset) % 4] = score;
+        }
+        let mut line = format!("{kind} {me} {}", view.direction() as u8);
+        for score in scores {
+            let _ = write!(line, " {score}");
+        }
+        Self::cards(&mut line, dealt);
+        line
+    }
+
+    fn cards(line: &mut String, cards: impl IntoIterator<Item = Card>) {
+        line.push_str(" |");
+        for card in cards {
+            let _ = write!(line, " {}", kh_code(card));
+        }
+    }
+
+    /// The shim's answer to one request, as cards.
+    fn ask(request: &str) -> Vec<Card> {
+        let answer = KH_SHIM.with_borrow_mut(|shim| {
+            let (stdin, stdout) = shim.get_or_insert_with(|| {
+                let command = std::env::var("KH_SHIM").unwrap_or_else(|_| {
+                    concat!(
+                        "dotnet ",
+                        env!("CARGO_MANIFEST_DIR"),
+                        "/tournament/KhShim/bin/Release/net10.0/KhShim.dll"
+                    )
+                    .into()
+                });
+                let mut words = command.split_whitespace();
+                // Never reaped: it outlives every block and exits on our EOF.
+                #[allow(clippy::zombie_processes)]
+                let mut child = Command::new(words.next().expect("KH_SHIM is empty"))
+                    .args(words)
+                    .stdin(Stdio::piped())
+                    .stdout(Stdio::piped())
+                    .spawn()
+                    .expect("cannot start the Killer Hearts shim (see tournament/README.md)");
+                (
+                    child.stdin.take().expect("stdin is piped"),
+                    BufReader::new(child.stdout.take().expect("stdout is piped")),
+                )
+            });
+            let mut answer = String::new();
+            writeln!(stdin, "{request}")
+                .and_then(|()| stdout.read_line(&mut answer))
+                .expect("the Killer Hearts shim went away");
+            answer
+        });
+        answer
+            .split_whitespace()
+            .map(|code| code.parse().map(kh_card))
+            .collect::<Result<_, _>>()
+            .unwrap_or_else(|_| {
+                panic!("Killer Hearts shim: {} (request: {request})", answer.trim())
+            })
+    }
+}
+
+impl Strategy for KillerHearts {
+    fn pass_cards(&mut self, view: &View<'_>) -> [Card; 3] {
+        let request = Self::request(view, "pass", view.hand());
+        Self::ask(&request).try_into().unwrap_or_else(|_| {
+            panic!("Killer Hearts did not pass three cards (request: {request})")
+        })
+    }
+
+    fn play_card(&mut self, view: &View<'_>) -> Card {
+        let passed = view.passed().unwrap_or_default();
+        let received = view.received().unwrap_or_default();
+        let tricks = view.tricks().iter().copied().chain(view.current_trick());
+        let plays: Vec<_> = tricks.flat_map(|trick| trick.plays()).collect();
+
+        // The dealt hand: what is held, was played or was passed, less what came in.
+        let mut dealt = view.hand();
+        for &(seat, card) in &plays {
+            if seat == view.seat() {
+                dealt.insert(card);
+            }
+        }
+        for card in received {
+            dealt.remove(card);
+        }
+        for card in passed {
+            dealt.insert(card);
+        }
+
+        let mut request = Self::request(view, "play", dealt);
+        Self::cards(&mut request, passed);
+        Self::cards(&mut request, received);
+        request.push_str(" |");
+        for (seat, card) in plays {
+            let _ = write!(request, " {} {}", (seat as usize + 1) % 4, kh_code(card));
+        }
+        match Self::ask(&request)[..] {
+            [card] if view.legal_plays().contains(card) => card,
+            ref other => panic!("Killer Hearts played {other:?} (request: {request})"),
+        }
+    }
+
+    fn name(&self) -> &str {
+        "kh"
     }
 }
 

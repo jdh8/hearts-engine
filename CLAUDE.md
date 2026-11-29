@@ -88,6 +88,10 @@ what they removed:
   `win` the ship gate.
   A homogeneous deterministic field (`greedy greedy greedy greedy`) must
   print `0.000±0.000` exactly; that is the harness's own self-check.
+  The `kh` bot is Killer Hearts, out of process through
+  `tournament/KhShim` (see `tournament/README.md`): the one field here
+  that is not our own code.  It needs the shim built and `KH_SHIM` set,
+  absolute, before a run is queued.
 - `web/` — nested crate with its own workspace; see `web/README.md` and
   the wasm traps below.
 - `arena/` — nested crate, the Hearts Bot Arena entry (`wasm32-wasip1`

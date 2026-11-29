@@ -95,6 +95,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Internal
 
+- The arena example takes a `kh` bot: Killer Hearts, Gerald Berns'
+  rule-based program, through the new `tournament/KhShim`.  The shim
+  compiles the engine of Brian Berns' C# port in place from the sibling
+  `brianberns-Hearts` clone (GPL-3.0, nothing vendored) and applies his
+  three arena-rule patches to a build-time copy, since the Q♠ breaks
+  hearts in the original and not here.  It is the first local field that
+  is not this crate's own bot: four `kh` seats complete a moon on 3.5–4.1%
+  of rounds a seat, where the site's field does on 4.0%.
 - The Pages workflow deploys from its own job after the build job, as in
   GitHub's starter workflow.  Deploying in the uploading job raced the
   artifact listing ("No artifacts named github-pages") in 4 of 40 runs.

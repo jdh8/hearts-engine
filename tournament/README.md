@@ -20,6 +20,13 @@ cd hearts-engine/tournament/CfrShim
 dotnet build -c Release          # .NET SDK 10+; clone path overridable with -p:HeartsRepo=...
 ```
 
+Without a system .NET, Microsoft's script installs one under `~/.dotnet`
+(then call `~/.dotnet/dotnet`):
+
+```sh
+curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0 --install-dir ~/.dotnet
+```
+
 ## Running
 
 ```sh
@@ -67,6 +74,55 @@ breaks hearts**; in ours only a heart does.  The shim overrides his
 not the model's input encoding — so both sides play under identical
 rules, at the cost of denying his model a heart lead it was trained to
 consider legal after a bare Q♠.  Results should note this caveat.
+
+## Killer Hearts as a local field
+
+`KhShim` puts [Killer Hearts](https://mark.random-article.com/hearts/on_hearts.txt),
+Gerald Berns' rule-based program, behind the arena example as the bot spec
+`kh`.  It compiles the engine sources of Brian's C# port (`KHearts/KHearts`
+in the same sibling clone) in place; nothing is copied into this tree.
+Unlike the Deep CFR model it runs entirely on this machine, so there is no
+server to be polite to.
+
+```sh
+cd tournament/KhShim && dotnet build -c Release   # also needs python3
+export KH_SHIM="dotnet $PWD/bin/Release/net10.0/KhShim.dll"
+cargo run --release --all-features --example arena -- --games 40 kh kh kh kh
+```
+
+`KH_SHIM` is the command that starts the shim; unset, the example looks
+for `dotnet` on `PATH` and the DLL under its own checkout.  A run queued
+with `scripts/queue-ab.sh` builds in a fresh worktree that has no DLL, so
+set `KH_SHIM` to an absolute path before queueing (pueue keeps the
+environment of `pueue add`).
+
+The four-`kh` table above is the check: the engine is deterministic, so the
+arena must print `0.000±0.000` in every constant-sum column.
+
+**Rules.**  Killer Hearts lets the Q♠ break hearts; this crate and the
+Hearts Bot Arena do not.  Brian patches the Visual Basic source for the
+arena in three places (`ARENA_PATCHES` in `KHearts/Transpiler/vb2rs.py`),
+but neither that source nor the Rust he generates from it is published.
+`std1.py` makes the same three edits to the generated `Playing.g.cs` at
+build time, into `obj/`, and fails the build if any no longer matches
+exactly once; the shim itself keeps hearts unbroken after a bare Q♠.  The
+example panics, printing the request, if the engine ever answers with an
+illegal card.
+
+**What it is not.**  The port in the clone is Killer Hearts V7.1 and the
+arena's entry says V8, and each seat is rebuilt from its own view on every
+request (Brian measures that one-seat player at 99.98% agreement with an
+exact four-seat table).  It is a strong shooting field we did not build,
+not a copy of the bot on the site.
+
+Protocol, in Killer Hearts' own numbering (seats West, North, East, South
+= 0–3; directions left, right, across, hold = 0–3; card
+`4 * (rank - 2) + suit` with suits spades, hearts, clubs, diamonds):
+
+```text
+pass SEAT DIR SCORE*4 | DEALT*13                                      ->  CARD CARD CARD
+play SEAT DIR SCORE*4 | DEALT*13 | PASSED*3 | RECEIVED*3 | (SEAT CARD)*  ->  CARD
+```
 
 ## Results
 
