@@ -816,6 +816,32 @@ worlds: a pass samples 206 (was 250) and a play 369 at trick one
 rising to 750 (was 515 rising to the 1024 cap), on the flat part of
 the world-count curve but not free.
 
+**v3 on the site (read 2026-11-29): a small gain, short of proof.**
+Rating 2386 ± 44 after 4,644 games, 9th of the leaderboard (v2 ended
+at 2360 ± 40, 10th).  The mirror, through game 61,302, from
+`arena-export.py targets` (tables with no house bot, SEs clustered on
+games):
+
+| | v2 | v3 | Δ |
+| --- | --- | --- | --- |
+| games | 6,457 | 4,624 | |
+| win | 0.2131 ± 0.0051 | 0.2279 ± 0.0062 | +0.015 ± 0.008 (+1.8 SE) |
+| points per plain hand | 6.022 ± 0.030 | 5.635 ± 0.034 | −0.39 (−8.7 SE) |
+| own moons per hand | 0.0147 ± 0.0005 | 0.0110 ± 0.0005 | −0.0037 (−5.2 SE) |
+| moons per opposing seat per hand | 0.0401 ± 0.0004 | 0.0410 ± 0.0005 | +0.0009 (+1.4 SE) |
+
+The two versions met different fields, since the field changed
+between them, so this is not a paired reading.  `win` sits between
+the instrument's +0.050 and the plain field's −0.053, which puts the
+site's defenders between the two models, nearer the stoppers'.  `rstop`
+did not stop moons against us.  What it did was cut our own: fewer
+moons, and fewer points on hands nobody shot.  A failed shot counts as
+a plain hand, so the second drop is probably the first one in
+disguise: fewer shots started, fewer of them failing.  The v3 census
+(1,500 games, replayed through the shipped wasm `16c8daff…`; pueue
+`census-v3` → `ab-results/arena-census-v3/report.txt`) checks that
+against v2's 5.4% started and 21.0% landed.
+
 B3 is also P5's second knob: `mc:128,stop=true` in the field slots is
 the sweep to run if no trigger reaches the stage 2 gate.  A 150-deal
 smoke run of `stop=true` (not a verdict) read `points` +2.0 SE and
