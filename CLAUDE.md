@@ -109,10 +109,14 @@ what they removed:
 ## Licence
 
 GPL-3.0-or-later from 0.2.0 (0.1.x was Apache-2.0); the sibling `hearts`
-crate stays Apache-2.0.  GPL-3.0 Hearts programs (`brianberns/Hearts`,
-Killer Hearts) may be read as reference.  Code *adapted* from one, as
-opposed to reimplemented from the idea, keeps its copyright notice, is
-named as adapted in the commit, and never goes into `hearts`.
+crate stays Apache-2.0.  GPL-3.0 Hearts programs (`brianberns/Hearts`)
+may be read as reference.  Code *adapted* from one, as opposed to
+reimplemented from the idea, keeps its copyright notice, is named as
+adapted in the commit, and never goes into `hearts`.
+
+Killer Hearts is the exception: its copyright is Gerald Berns', and Brian
+allows it only as a local practice opponent (issue #2, 2026-12-01).
+Never vendor its source, publish a built shim, or adapt code from it.
 
 ## Invariants
 

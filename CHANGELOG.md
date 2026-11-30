@@ -95,6 +95,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Internal
 
+- `CLAUDE.md`: Killer Hearts is a local practice opponent only, by Brian
+  Berns' terms (it is Gerald Berns' copyright): never vendored, shipped
+  built, or adapted.
 - The arena example takes a `kh` bot: Killer Hearts, Gerald Berns'
   rule-based program, through the new `tournament/KhShim`.  The shim
   compiles the engine of Brian Berns' C# port in place from the sibling
