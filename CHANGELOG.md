@@ -149,6 +149,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   of 2026-12-01 (+6.5 SE on `win`) was read against V7.1, so V8 runs are
   not paired with it (`kh8-rstop`, seed 21, is queued for the V8
   baseline).
+- **Arena-gap P7, `rstop` re-measured against three Killer Hearts V8:
+  holds (2026-12-01).**  At `mc:1024` win-only, 2000 game blocks
+  (77,661 rounds an arm), seed 21, paired: `win` +0.0229±0.0039
+  (+5.9 SE), `rank` +0.096 (+9.5 SE), `points` +0.332 a deal
+  (+12.3 SE), own moons −0.0023 (−6.1 SE), `against` +0.0042 (+5.6 SE).
+  V8 baseline: `win` 0.199±0.004, own moons 0.010, moons against 0.042
+  a seat (V7.1: 0.211, 0.011, 0.041).  With `rstop` we take about 0.20
+  fewer points a deal than the three `kh` seats average and still win
+  0.222 to their 0.259.
 - **Arena-gap P7, `rstop` against three Killer Hearts: passes
   (2026-12-01).**  At `mc:1024` win-only, 2000 game blocks, seed 21,
   paired: `win` +0.025±0.004 (+6.5 SE), `rank` +0.108 (+10.7 SE),

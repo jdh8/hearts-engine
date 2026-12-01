@@ -162,8 +162,8 @@ rating (2320 → 2327).
   never shoots when a moon would end the game with someone else winning,
   and shoots more readily when it trails the low score by 10 or more.
   The `kh-rstop` result of 2026-12-01 (+6.5 SE on `win`) was read
-  against V7.1 and is not paired with V8 runs (`kh8-rstop` is queued for
-  the V8 baseline).  It is deterministic and costs almost nothing beside
+  against V7.1 and is not paired with V8 runs; `kh8-rstop` re-measured
+  it on V8 (+5.9 SE) and is the baseline of later `kh` screens.  It is deterministic and costs almost nothing beside
   a search.  One opponent of fifteen, at one commit of a moving branch:
   a second leg for a verdict, not a gate.
 - **Practice games** (`POST /api/practice`, needs the API key) — seat a
@@ -1044,6 +1044,55 @@ shim is to move from the C# V7.1 port to the F# V8 on Brian Berns'
 `Improvement` branch (already at Arena rules; it lets `std1.py` be
 deleted). That changes the field, so the move comes before the next A/B
 and later runs are not paired with this one's field.
+
+**Result, `kh8-rstop` (2026-12-01): the verdict holds on V8 (+5.9 SE
+on `win`).**
+`B,rstop=true − B` with B = `mc:1024,win=true`, against three Killer
+Hearts V8 (`kh`, the F# shim) in place of V7.1, 2,000 game blocks
+(77,661 rounds an arm), seed 21, paired. Declared a re-measure, not a
+gate.
+
+| `win` | `rank` | `not-last` | `points` | `moons` | `against` |
+| --- | --- | --- | --- | --- | --- |
+| +0.0229 ± 0.0039 (+5.9 SE) | +0.096 ± 0.010 (+9.5 SE) | +0.032 ± 0.005 (+7.2 SE) | +0.332 ± 0.027 (+12.3 SE) | −0.0023 ± 0.0004 (−6.1 SE) | +0.0042 ± 0.0007 (+5.6 SE) |
+
+`rstop`'s effect on V8 (+0.023) is the size it had on V7.1 (+0.025);
+every column keeps its sign and roughly its size. The two runs are not
+paired (the field changed), so the 0.002 difference is not a finding.
+V8 is a harder field for us than V7.1: the baseline wins 0.199 against
+0.211, and the three `kh` seats each win 0.264–0.269 and complete a
+moon on 0.041–0.043 of rounds a seat.
+
+| Field | `win` | own `moons` | `against` |
+| --- | --- | --- | --- |
+| v2 on the site | 0.213 | 0.0147 | 0.040 a seat |
+| `mc:1024,win=true` vs three `kh` V7.1 | 0.211 ± 0.004 | 0.011 | 0.123 a round = 0.041 a seat |
+| `mc:1024,win=true` vs three `kh` V8 | 0.199 ± 0.004 | 0.010 | 0.125 a round = 0.042 a seat |
+| v3 on the site | 0.228 ± 0.006 | 0.0110 | 0.041 a seat |
+| with `rstop`, vs three `kh` V8 | 0.222 | 0.008 | 0.129 a round = 0.043 a seat |
+
+The baseline is now 0.014 under v2's site `win` (about 2 SE), while the
+`rstop` arm (0.222) sits within 1 SE of v3's site 0.228; `against` is
+within 0.003 a seat of the site's either way. Own moons remain lower
+than the site's.
+
+With `rstop` we out-score the field and still win less. `points` is
+`mean(others) − own` and sums to zero over the table: the `rstop` arm
+reads about +0.20 a deal, so the three `kh` seats average about −0.07,
+yet each wins about 0.259 of games to our 0.222. Killer Hearts
+completes a moon five times as often as we do (0.042 a seat against
+0.008), and a moon gains 26 on all three opponents at once, which is
+what a win-only rating pays for; V8 also plays the scoreboard by its
+own description (never shoots when the moon would end the game with
+someone else winning; shoots more readily when trailing the low score
+by 10 or more). The gap left on this field is therefore not points a
+deal. It is turning points into wins, P3's subject (closing the last
+hand) and what the mid-game equity (`0.5 + margin/24`, blind to who
+takes the points) cannot see.
+
+`mc:1024,win=true,rstop=true` against three V8 `kh` on seed 21 (`win`
+0.222, `moons` 0.008, `against` 0.129 a round) is the baseline every
+later `kh` screen is paired with.
 
 ## Sequencing
 
