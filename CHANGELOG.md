@@ -128,6 +128,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   −0.004 (−7.5 SE), and `against` +0.002±0.001 (+2.0 SE) — the moons
   it was meant to stop did not fall.  The knob is deleted and never
   shipped.
+- **Arena-gap P7, `rstop` against three Killer Hearts: passes
+  (2026-12-01).**  At `mc:1024` win-only, 2000 game blocks, seed 21,
+  paired: `win` +0.025±0.004 (+6.5 SE), `rank` +0.108 (+10.7 SE),
+  `points` +0.36 a deal (+13.7 SE), own moons −0.0025 (−6.4 SE).  It is
+  strength against a field that is not our code, so plain `mc:128`'s
+  −11.0 SE was the artefact, and `kh` becomes the second leg of later
+  A/Bs.  Baseline beside v2's site targets: `win` 0.211 (site 0.213),
+  own moons 0.011 (0.0147), moons against 0.041 a seat (0.040).
 - **Arena-gap, `bar=0.9` over `rstop`: null (2026-11-30).**  The v3
   census's own cut (shots at a 50–90% in-world share lose points on the
   site), at `mc:1024` win-only with `rstop` against three

@@ -996,6 +996,46 @@ never could: the pass.  Both anti-feed arms (P1's penalty and stage 3's
 low heart) were nulls against fields that shoot half as often as the
 site's.
 
+**Result, `kh-rstop` (2026-12-01): passes (+6.5 SE on `win`).**
+`B,rstop=true − B` with B = `mc:1024,win=true`, against three `kh`,
+2,000 game blocks (78,849 rounds an arm), seed 21, paired.
+
+| `win` | `rank` | `not-last` | `points` | `moons` | `against` |
+| --- | --- | --- | --- | --- | --- |
+| +0.0252 ± 0.0039 (+6.5 SE) | +0.108 ± 0.010 (+10.7 SE) | +0.034 ± 0.005 (+7.7 SE) | +0.365 ± 0.027 (+13.7 SE) | −0.0025 ± 0.0004 (−6.4 SE) | +0.0036 ± 0.0008 (+4.8 SE) |
+
+| Field | `win` | own `moons` | `against` |
+| --- | --- | --- | --- |
+| v2 on the site | 0.213 | 0.0147 | 0.040 a seat |
+| `mc:1024,win=true` vs three `kh` | 0.211 ± 0.004 | 0.011 | 0.123 a round = 0.041 a seat |
+| with `rstop` | 0.236 | 0.0085 | 0.127 a round = 0.042 a seat |
+
+The leg reads by the predeclared rule: +6.5 SE on `win`, with every
+rank payoff agreeing. `rstop` is strength against a defender we did not
+write; the instrument's sign was right, and plain `mc:128`'s −11.0 SE
+was the artefact of a field that keeps no stoppers. It agrees in sign
+with the site's unpaired +1.8 SE for v3 over v2.
+
+The effect is half the instrument's (+0.025 here; +0.050 there), which
+is what a field model, not a free gain, should look like on a field it
+fits less exactly. `rstop` shoots less (own `moons` −6.4 SE), concedes
+slightly more moons (+0.0036 a round, +4.8 SE), and still wins more.
+
+Calibration: the baseline is 0.002 from v2's site `win` rate and within
+0.001 a seat of the site's moons `against`; own `moons` are lower than
+the site's (0.011 vs 0.0147, and 0.0085 with `rstop` against v3's
+0.0110–0.0135 on the site). The three `kh` seats each win 0.258–0.268
+to our baseline's 0.211, the side of us the site's ratings put Killer
+Hearts on (2440 to our 2383). This is the best-calibrated local field so far.
+
+Consequences: `kh` becomes the second leg of every later A/B beside the
+instrument. Next to price here is the pass (anti-feed), which was null
+twice against fields that shoot half as often. One caveat first: the
+shim is to move from the C# V7.1 port to the F# V8 on Brian Berns'
+`Improvement` branch (already at Arena rules; it lets `std1.py` be
+deleted). That changes the field, so the move comes before the next A/B
+and later runs are not paired with this one's field.
+
 ## Sequencing
 
 P0 → P2's calibration step (cheap, and the bigger leak) beside P1's two
