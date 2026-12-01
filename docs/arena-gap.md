@@ -177,7 +177,7 @@ rating (2320 → 2327).
 | # | Proposal | Touches | State |
 | --- | --- | --- | --- |
 | P0 | attempt census on site games | `arena/` stderr + a script | measured on 1,500 games |
-| P1 | anti-feed pass, priced against shooters | pass policy | null twice (2026-11-25, 2026-11-29); low heart restored and queued on `kh` (2026-12-02, under P7) |
+| P1 | anti-feed pass, priced against shooters | pass policy | null twice (2026-11-25, 2026-11-29); low heart null again on `kh` (2026-12-02, under P7); closed on every field |
 | P2 | the moon bar against real defenders | selection rule | calibrated; unanimous bar fails the local gate (`win` −12.9 SE), unpriced on the site |
 | P3 | closing the last hand | win-only payoff | fitted mid-game win model fails on `kh` (2026-12-02, `win` +0.9 SE, `points` −11.2 SE); knob deleted |
 | P4 | paired practice games | instrument | needs the owner's leave |
@@ -283,7 +283,8 @@ top cards and was to get its own arm only if P1's knob showed the field
 can price feeding at all.  The knob did not show that, so the arm stayed
 unqueued until the field was calibrated: it is P5 stage 3's `lowh` run,
 with the moons-against column it needed — and it read null there
-(2026-11-29), `against` not falling at all.
+(2026-11-29), `against` not falling at all.  Restored once for the
+`kh` field, it read null again (2026-12-02, under P7).
 
 ### P2 — the moon bar against real defenders
 
@@ -1270,7 +1271,7 @@ than they win. The knob (`MonteCarloBot::win_model`, arena `wp`) is
 deleted; the confirm and instrument legs are not run. P3 has no live
 arm.
 
-#### The low heart, on the field that shoots (queued 2026-12-02)
+#### The low heart, on the field that shoots (2026-12-02: null)
 
 Three anti-feed pass arms are on record. P1's penalty on top cards was
 null on `mc:128` (2026-11-25) and deleted. P5 stage 3's low heart
@@ -1336,6 +1337,26 @@ inside the ≥ −2 SE bound (that run was over `mc:1024,win=true` without
 `against` flat is not this mechanism and does not pass. Anything less:
 the knob is deleted again and P1 is closed on every field we have, not
 to be reopened without a new mechanism.
+
+**Result, `kh8-lowh9` (2026-12-02): null — the knob is deleted again.**
+`B,lowh=9 − B` (`B` = `mc:1024,win=true,rstop=true`), against three
+`kh`, 2,000 blocks, seed 21, paired (baseline `win` 0.222, `moons`
+0.008, `against` 0.130):
+
+| | `win` | `rank` | `not-last` | `points` | `moons` | `against` |
+| --- | --- | --- | --- | --- | --- | --- |
+| `lowh=9` | +0.0047 ± 0.0055 (+0.9 SE) | −0.011 ± 0.014 (−0.8 SE) | −0.005 ± 0.006 (−0.8 SE) | −0.059 ± 0.037 (−1.6 SE) | −0.0012 ± 0.0004 (−3.4 SE) | +0.0011 ± 0.0013 (+0.9 SE) |
+
+Both halves of the gate fail.  `win` is inside noise and `against` does
+not fall (flat, nominally up).  The greedy probe's 16% cut does not
+carry to the searched bot; this run cannot say why: either search
+replaces the forced incumbent with a top-six triple past the
+significance gate, or moons against a searching seat (0.130 versus
+0.075 against `greedy`) are not stopped by a low heart.  Both fields
+agree (instrument: `win` +0.3 SE, `against` +2.0 SE), and again only
+`moons` moves, down a seventh (0.008 → 0.007), the pass-model side
+effect.  No confirm, no instrument rerun; `low_heart` and `lowh` are
+removed again, closing P1 on every field absent a new mechanism.
 
 ## Sequencing
 

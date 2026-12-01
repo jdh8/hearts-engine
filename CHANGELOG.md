@@ -186,13 +186,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (−11.2 SE), `not-last` −10.7 SE, `rank` −8.3 SE, own moons +0.004
   (+8.8 SE).  It gambles places for wins that do not come; the knob is
   deleted and never shipped.
-- The low-heart pass knob is back for one run (arena-gap P7,
-  `kh8-lowh9`): `HeuristicConfig::low_heart` (doc-hidden, off by
-  default; arena `lowh=N`), exactly as P5 stage 3 had it.  It was null
-  on the instrument, where `against` did not fall; a probe against
-  three Killer Hearts V8 (`greedy:lowh=9 − greedy`, 3000 deals, seed 3)
-  reads `against` −0.012±0.002 (−6.1 SE), so it gets the field it was
-  never priced on.  Deleted again if it fails the gate.
+- **Arena-gap P7, the low heart over `rstop` against three Killer Hearts
+  V8: null (2026-12-02).**  Restored `HeuristicConfig::low_heart`
+  (arena `lowh=N`) for this one run after the greedy probe (`against`
+  −0.012±0.002, −6.1 SE, 3000 deals, seed 3).  In `kh8-lowh9` at
+  `mc:1024,win=true,rstop=true`, 2000 game blocks, seed 21, paired:
+  `win` +0.005±0.006 (+0.9 SE), `points` −0.06 a deal (−1.6 SE), own
+  moons −0.001 (−3.4 SE), and `against` +0.001±0.001 (+0.9 SE) — the
+  probe's cut does not carry to the searched bot.  The knob is deleted
+  again and P1 is closed on every field.
 - **Arena-gap P7, `rstop` against three Killer Hearts: passes
   (2026-12-01).**  At `mc:1024` win-only, 2000 game blocks, seed 21,
   paired: `win` +0.025±0.004 (+6.5 SE), `rank` +0.108 (+10.7 SE),
