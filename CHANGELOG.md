@@ -166,6 +166,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `points` −0.065 a deal (−1.7 SE), own moons +0.0020 (+4.9 SE),
   `against` −0.0035 (−2.8 SE).  The pass starves the shooters a little
   but does not win; `loser_weight` stays off.
+- **Arena-gap P7, `stop=true` over `rstop` against three Killer Hearts
+  V8: fails the gate (2026-12-01).**  `kh8-stop`, 2000 game blocks,
+  seed 21, paired: `win` +0.000±0.005 (+0.0 SE), `rank` −0.6 SE,
+  `points` +0.011 a deal (+0.4 SE), `against` −0.0142 (−14.7 SE, 0.130
+  → 0.116 moons a round).  It stops moons and wins nothing; `stop`
+  stays off.
 - **Arena-gap P7, `rstop` against three Killer Hearts: passes
   (2026-12-01).**  At `mc:1024` win-only, 2000 game blocks, seed 21,
   paired: `win` +0.025±0.004 (+6.5 SE), `rank` +0.108 (+10.7 SE),

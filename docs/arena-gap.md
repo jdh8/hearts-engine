@@ -1152,6 +1152,18 @@ the moons against us, the best on the board).
 as much as they fell on the instrument (+4.9 SE there too), and every
 rank column leans the wrong way. `loser_weight` stays off.
 
+**Result, `kh8-stop` (2026-12-01): fails the gate (`win` +0.0 SE).**
+`B,stop=true − B`, same B, field, blocks and seed.
+
+| `win` | `rank` | `not-last` | `points` | `moons` | `against` |
+| --- | --- | --- | --- | --- | --- |
+| +0.0002 ± 0.0048 (+0.0 SE) | −0.007 ± 0.011 (−0.6 SE) | +0.004 ± 0.005 (+0.8 SE) | +0.011 ± 0.027 (+0.4 SE) | +0.0004 ± 0.0003 (+1.7 SE) | −0.0142 ± 0.0010 (−14.7 SE) |
+
+The defence works and buys nothing: it cuts the moons completed against
+us from 0.130 to 0.116 a round (−11%), and `win`, `rank` and `points`
+do not move. Keeping stoppers costs about what the stopped moons would
+have, so `stop` stays off.
+
 ## Sequencing
 
 P0 → P2's calibration step (cheap, and the bigger leak) beside P1's two
