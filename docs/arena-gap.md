@@ -1164,6 +1164,22 @@ us from 0.130 to 0.116 a round (−11%), and `win`, `rank` and `points`
 do not move. Keeping stoppers costs about what the stopped moons would
 have, so `stop` stays off.
 
+**Result, `kh8-bar09` (2026-12-01): fails the gate (`win` +0.5 SE).**
+`B,bar=0.9 − B`, same B, field, blocks and seed.
+
+| `win` | `rank` | `not-last` | `points` | `moons` | `against` |
+| --- | --- | --- | --- | --- | --- |
+| +0.0008 ± 0.0014 (+0.5 SE) | +0.006 ± 0.003 (+1.7 SE) | +0.003 ± 0.001 (+2.2 SE) | +0.026 ± 0.009 (+2.8 SE) | −0.0004 ± 0.0002 (−2.6 SE) | +0.0004 ± 0.0002 (+1.6 SE) |
+
+The census's reading holds in sign: fewer shots, and the ones cut were
+losing points (+0.026 a deal, +2.8 SE). But it buys places at the
+bottom (`not-last`), not wins, and the instrument leg was −0.9 SE on
+`win`. `bar` stays unset.
+
+None of the three passes. `stop` is the one that names something: a
+defence that removes a ninth of the moons against us and does not move
+`win` says those moons were not what kept us behind the `kh` seats.
+
 ## Sequencing
 
 P0 → P2's calibration step (cheap, and the bigger leak) beside P1's two
