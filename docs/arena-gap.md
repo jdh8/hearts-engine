@@ -1094,6 +1094,51 @@ takes the points) cannot see.
 0.222, `moons` 0.008, `against` 0.129 a round) is the baseline every
 later `kh` screen is paired with.
 
+#### The knobs that exist, on the field that shoots (queued 2026-12-01)
+
+Three knobs already in the tree were priced only on the instrument, a
+field of our own bot that shoots half as often as the site (0.021–0.024
+a seat against 0.040). `kh` V8 shoots at the site's rate against us
+(0.043 a seat) and is nobody's knob, so each gets one run here, over
+v3's search, on the blocks of `kh8-rstop`. No new code.
+
+```console
+B="mc:1024,win=true,rstop=true"
+export KH_SHIM="$HOME/.dotnet/dotnet $PWD/tournament/KhShim/bin/Release/net10.0/KhShim.dll"
+scripts/queue-ab.sh kh8-loser2 --games 2000 --seed 21 --ab $B,loser=2  $B kh kh kh
+scripts/queue-ab.sh kh8-stop   --games 2000 --seed 21 --ab $B,stop=true $B kh kh kh
+scripts/queue-ab.sh kh8-bar09  --games 2000 --seed 21 --ab $B,bar=0.9  $B kh kh kh
+```
+
+`loser=2` is the pass this section owed ("next to price here is the
+pass"). It is the only pass arm left in the tree (P1's penalty and
+stage 3's low heart were deleted as nulls); its census cuts the A/K/Q
+in a pass from 2.19 to about 1.87, the direction the site's record
+points (we pass more top cards than anyone, and our recipient shoots
+1.17 times as often). On the instrument: `win` −0.1 SE, own `moons`
++4.1 SE. Read `against` first: if it does not fall, the pass did not
+starve anyone.
+
+`stop=true` is the live stopper-keeping defence. On the instrument it
+cost `win` 2.1 SE, against shooters half as frequent that were
+themselves fitted with the same knob. Read `against`.
+
+`bar=0.9` is the v3 census's cut: on the site, shots at a 50–90%
+in-world share land 33% and lose 3.3 ± 2.0 points a shot. On the
+instrument it was null (`win` −0.9 SE).
+
+**Gate, declared before the runs:** `win` ≥ +2 SE earns a 6,000-block
+confirm against three `kh` at seed 22, and for `loser` and `stop` a
+2,000-block leg over `rstop` on the instrument that must hold
+`win` ≥ −2 SE (`bar=0.9` already has that leg: −0.9 SE). Anything less
+and the knob stays off. Three arms at 2 SE make a false pass about one
+time in fifteen, which is what the fresh-seed confirm is for.
+
+`sus` and the `def` trigger are not rerun: `sus=15` lost every column
+on the instrument (−3.6 SE on `win`), and the site's record already
+says late defence is not our leak (we duck a stoppable moon in 0.6% of
+the moons against us, the best on the board).
+
 ## Sequencing
 
 P0 → P2's calibration step (cheap, and the bigger leak) beside P1's two
