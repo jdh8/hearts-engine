@@ -1139,6 +1139,19 @@ on the instrument (−3.6 SE on `win`), and the site's record already
 says late defence is not our leak (we duck a stoppable moon in 0.6% of
 the moons against us, the best on the board).
 
+**Result, `kh8-loser2` (2026-12-01): fails the gate (`win` −0.2 SE).**
+`B,loser=2 − B` with B = `mc:1024,win=true,rstop=true`, against three
+`kh` (V8), 2,000 game blocks (77,325 rounds an arm), seed 21, paired.
+
+| `win` | `rank` | `not-last` | `points` | `moons` | `against` |
+| --- | --- | --- | --- | --- | --- |
+| −0.0013 ± 0.0057 (−0.2 SE) | −0.026 ± 0.014 (−1.9 SE) | −0.009 ± 0.006 (−1.6 SE) | −0.065 ± 0.038 (−1.7 SE) | +0.0020 ± 0.0004 (+4.9 SE) | −0.0035 ± 0.0013 (−2.8 SE) |
+
+`against` falls: the pass does starve the shooters somewhat, by
+0.0035 of 0.130 moons a round (about 3%). But our own moons rise by
+as much as they fell on the instrument (+4.9 SE there too), and every
+rank column leans the wrong way. `loser_weight` stays off.
+
 ## Sequencing
 
 P0 → P2's calibration step (cheap, and the bigger leak) beside P1's two

@@ -160,6 +160,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   0.222 to their 0.259.
   Queued over it on the same blocks, to the gate in P7: `kh8-loser2`,
   `kh8-stop` and `kh8-bar09`.
+- **Arena-gap P7, `loser=2` over `rstop` against three Killer Hearts
+  V8: fails the gate (2026-12-01).**  `kh8-loser2`, 2000 game blocks,
+  seed 21, paired: `win` −0.001±0.006 (−0.2 SE), `rank` −1.9 SE,
+  `points` −0.065 a deal (−1.7 SE), own moons +0.0020 (+4.9 SE),
+  `against` −0.0035 (−2.8 SE).  The pass starves the shooters a little
+  but does not win; `loser_weight` stays off.
 - **Arena-gap P7, `rstop` against three Killer Hearts: passes
   (2026-12-01).**  At `mc:1024` win-only, 2000 game blocks, seed 21,
   paired: `win` +0.025±0.004 (+6.5 SE), `rank` +0.108 (+10.7 SE),
