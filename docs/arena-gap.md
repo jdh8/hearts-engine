@@ -177,7 +177,7 @@ rating (2320 → 2327).
 | # | Proposal | Touches | State |
 | --- | --- | --- | --- |
 | P0 | attempt census on site games | `arena/` stderr + a script | measured on 1,500 games |
-| P1 | anti-feed pass, priced against shooters | pass policy | null (2026-11-25); knob deleted |
+| P1 | anti-feed pass, priced against shooters | pass policy | null twice (2026-11-25, 2026-11-29); low heart restored and queued on `kh` (2026-12-02, under P7) |
 | P2 | the moon bar against real defenders | selection rule | calibrated; unanimous bar fails the local gate (`win` −12.9 SE), unpriced on the site |
 | P3 | closing the last hand | win-only payoff | fitted mid-game win model fails on `kh` (2026-12-02, `win` +0.9 SE, `points` −11.2 SE); knob deleted |
 | P4 | paired practice games | instrument | needs the owner's leave |
@@ -1269,6 +1269,73 @@ said it would, and the extra shots and the flatter margin cost more
 than they win. The knob (`MonteCarloBot::win_model`, arena `wp`) is
 deleted; the confirm and instrument legs are not run. P3 has no live
 arm.
+
+#### The low heart, on the field that shoots (queued 2026-12-02)
+
+Three anti-feed pass arms are on record. P1's penalty on top cards was
+null on `mc:128` (2026-11-25) and deleted. P5 stage 3's low heart
+(`lowh=9`) was null on the instrument (2026-11-29), with `against` up
++2.0 SE instead of falling, and deleted. `loser=2` was priced on `kh`
+V8 on 2026-12-01 and failed (`win` −0.2 SE, `against` −2.8 SE). The low
+heart is therefore the one arm never run on a field that shoots at the
+site's rate. The site evidence — a recipient's moon rate halves when
+the pass holds a heart 2–9 (ours 5.4% → 2.6%, others' 3.9% → 1.8%) —
+came from a table Killer Hearts sits at. Stage 3 concluded the halving
+was "a correlation across passes the rule does not reproduce by forcing
+the card in"; that was established only against our own bot as shooter.
+
+Light probes on 2026-12-02 (not a verdict) reopen it:
+`greedy:lowh=N − greedy` against three `kh` (V8), 3,000 deal blocks,
+seed 3, paired (baseline `greedy`: `against` 0.075 moons a round).
+
+| `N` | `against` | `points` | `win` |
+| --- | --- | --- | --- |
+| 9 | −0.0118 ± 0.0019 (−6.1 SE) | −1.008 ± 0.072 (−13.9 SE) | −0.027 ± 0.003 (−9.9 SE) |
+| 5 | −0.0119 ± 0.0018 (−6.6 SE) | −1.621 ± 0.071 (−22.8 SE) | −0.044 ± 0.003 (−16.7 SE) |
+
+On this field the forced card starves the shooters: a 16% cut in moons
+against, where the instrument showed none. The stage 3 null was the
+field's, not the rule's. The cap does not matter to the benefit and a lower cap
+costs more, so one arm, `N = 9`, as before. For a bare `greedy` passer
+the rule is ruinous (a point a deal), as it was on `greedy` fields in
+stage 3's probes (−1.02 a deal), where search bought nearly all of it
+back: the forced pass is only the search's incumbent, a triple from the
+top six replaces it past the significance gate, and at `mc:1024` on the
+instrument the cost was −0.03 ± 0.04 `points`.
+
+The prior is still against a `win` gain. `kh8-stop` cut `against` by
+11% (0.130 → 0.116) and moved `win` +0.0 SE, and a 16% cut on `greedy`'s
+0.075 need not carry to our 0.130. What differs from `stop` is where
+the defence pays: `stop` pays in play on every hand a shot is suspected,
+whereas the low heart pays one pass card, which the search can refuse.
+
+The knob is restored exactly as stage 3 had it (`lowh=N` in the arena;
+`HeuristicConfig::low_heart`, doc-hidden, default 0; the reverse of
+commit `ca04b6b`), so the two runs differ in field and base only. Rule:
+when the greedy pass holds no heart of rank `N` or lower and the hand
+does, the highest such heart is committed and the other two cards are
+chosen from the rest; a pass whose third card is a spade honour is left
+alone. As a pass knob it also reaches the rollout opponents' passes and
+the incoming-pass likelihood. On the instrument that cut our own
+`moons` by a quarter (−7.5 SE), so read own `moons` beside `against`.
+
+Queued with the same `B`, field, blocks and seed as every `kh8` screen,
+paired with them:
+
+```console
+B="mc:1024,win=true,rstop=true"
+export KH_SHIM="$HOME/.dotnet/dotnet $PWD/tournament/KhShim/bin/Release/net10.0/KhShim.dll"
+scripts/queue-ab.sh kh8-lowh9 --games 2000 --seed 21 --ab $B,lowh=9 $B kh kh kh
+```
+
+**Gate, declared before the run:** `win` ≥ +2 SE with `against` falling
+earns a 6,000-block confirm against three `kh` at seed 22. The
+instrument leg already exists: `s3-lowh9` read `win` +0.3 SE there,
+inside the ≥ −2 SE bound (that run was over `mc:1024,win=true` without
+`rstop`; a confirm would rerun it over `rstop`). A `win` gain with
+`against` flat is not this mechanism and does not pass. Anything less:
+the knob is deleted again and P1 is closed on every field we have, not
+to be reopened without a new mechanism.
 
 ## Sequencing
 

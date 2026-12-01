@@ -71,10 +71,11 @@ fn usage() {
          kh is Killer Hearts behind tournament/KhShim (see tournament/README.md);\n\
          KH_SHIM overrides the command that starts the shim.\n\
          greedy:V,H,G sets void_weight,heart_weight,spade_guards positionally;\n\
-         both specs then take named pass knobs void/heart/guards/two/insure/loser,\n\
+         both specs then take named pass knobs void/heart/guards/two/insure/loser/lowh,\n\
          two being the flat bonus for passing the forced 2♣ lead, insure\n\
-         the malus on spades below a queen the hand lacks, and loser the\n\
-         weight of the loser-aware term (0 = off).\n\
+         the malus on spades below a queen the hand lacks, loser the\n\
+         weight of the loser-aware term (0 = off), and lowh the rank cap of\n\
+         the heart every pass must carry (0 = off).\n\
          mc's knobs set the pass model the search ranks, samples its rollout\n\
          opponents, and reads the incoming pass with.  mc also takes win=BOOL,\n\
          bar=X, def=N and rdef=N (live and rollout moon-defense triggers),\n\
@@ -135,7 +136,7 @@ fn parse_args() -> Result<Option<Config>> {
 /// Build one bot, seeded so its search noise is a function of the deal and
 /// its slot alone — never of the deal stream or of who else is at the table.
 /// The named pass knobs both bot specs accept, for their error messages.
-const PASS_KNOBS: &str = "void/heart/guards/two/insure/loser";
+const PASS_KNOBS: &str = "void/heart/guards/two/insure/loser/lowh";
 
 /// Apply one `knob=value` pass setting, or report the key as unknown so the
 /// caller can name its own spec in the error
@@ -151,6 +152,7 @@ fn pass_knob(config: &mut HeuristicConfig, key: &str, value: &str) -> Result<boo
         "two" => config.two_of_clubs_bonus = value.parse()?,
         "insure" => config.queen_insurance = value.parse()?,
         "loser" => config.loser_weight = value.parse()?,
+        "lowh" => config.low_heart = value.parse()?,
         _ => return Ok(false),
     }
     Ok(true)

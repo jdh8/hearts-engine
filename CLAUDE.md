@@ -42,7 +42,9 @@ what they removed:
   along a completing suit and a triple that finishes a void beats three
   that start three.  `pass_key` is `(pass_score, danger, rank)` and is
   injective over a hand — no tie ever falls to iteration order.
-  Off by default behind `loser_weight`: the loser-aware pass term.  Also
+  Off by default behind `loser_weight`: the loser-aware pass term; and
+  behind the doc-hidden `low_heart`, an experiment (arena-gap P5 stage 3)
+  that gives the pass's last slot to a low heart.  Also
   here, off by default: `stopper_defense` (knowledge-free, shared by the
   live overlay and shoot-world defenders through `defend`) and `suspect`
   (lead signs, live only).
