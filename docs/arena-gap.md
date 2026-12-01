@@ -144,19 +144,28 @@ rating (2320 → 2327).
 - **The `mc:128` field** — unlike `greedy`, it shoots (about 5.5% of
   rounds a seat), so it can price a pass that feeds a shooter.  It is
   still a far softer defence than the site's.
-- **The `kh` field** (2026-11-30) — Killer Hearts itself, from the C#
-  port Brian Berns publishes under GPL-3.0, behind
-  `tournament/KhShim` (rules, limits and protocol in
-  [tournament/README.md](../tournament/README.md)).  The site rates its
-  entry 2440 against our 2383.  It is the only local field that is
-  nobody's knob on our own bot, which is what `rstop` could not be read
-  against: the instrument below is `mc:128` with `stop=true`, and `rstop`
-  won there by 17.7 SE and lost to plain `mc:128` by 11.0.  Four `kh`
-  seats complete a moon on 0.035–0.041 of rounds a seat (300 and 40 game
-  blocks), the site's field on 0.040, the instrument's on 0.021–0.024.
-  It is deterministic and costs almost nothing beside a search.  One
-  opponent of fifteen, a version behind the site's: a second leg for a
-  verdict, not a gate.
+- **The `kh` field** (2026-11-30; V8 from 2026-12-01) — Killer Hearts
+  V8, Brian Berns' F# continuation of Gerald Berns' program
+  (`Hearts.Heuristic` on `Improvement`, commit `0d66fc9`; Gerald Berns'
+  copyright, allowed here as a local practice opponent only, compiled in
+  place), behind `tournament/KhShim` (rules, limits and protocol in
+  [tournament/README.md](../tournament/README.md)).  Brian names V8 as
+  his entry, rated 2440 on the site against our 2383.  It is the only
+  local field that is nobody's knob on our own bot, which is what
+  `rstop` could not be read against: the instrument below is `mc:128`
+  with `stop=true`, and `rstop` won there by 17.7 SE and lost to plain
+  `mc:128` by 11.0.  Four `kh` seats complete a moon on 0.030 of rounds
+  a seat over 300 game blocks (V7.1: 0.035–0.041; the site's field:
+  0.040; the instrument's: 0.021–0.024); three `kh` against one `greedy`
+  moon on 0.036–0.041 a seat (and 0.039–0.046 in a 60-block preview
+  against `mc:1024,win=true,rstop=true`).  By its own description V8
+  never shoots when a moon would end the game with someone else winning,
+  and shoots more readily when it trails the low score by 10 or more.
+  The `kh-rstop` result of 2026-12-01 (+6.5 SE on `win`) was read
+  against V7.1 and is not paired with V8 runs (`kh8-rstop` is queued for
+  the V8 baseline).  It is deterministic and costs almost nothing beside
+  a search.  One opponent of fifteen, at one commit of a moving branch:
+  a second leg for a verdict, not a gate.
 - **Practice games** (`POST /api/practice`, needs the API key) — seat a
   draft against other authors' live bots at a chosen seed.  The only
   paired A/B against the real field, and it runs on someone else's server:

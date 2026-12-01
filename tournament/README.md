@@ -77,15 +77,25 @@ consider legal after a bare Q♠.  Results should note this caveat.
 
 ## Killer Hearts as a local field
 
-`KhShim` puts [Killer Hearts](https://mark.random-article.com/hearts/on_hearts.txt),
-Gerald Berns' rule-based program, behind the arena example as the bot spec
-`kh`.  It compiles the engine sources of Brian's C# port (`KHearts/KHearts`
-in the same sibling clone) in place; nothing is copied into this tree.
-Unlike the Deep CFR model it runs entirely on this machine, so there is no
+`KhShim` puts [Killer Hearts](https://mark.random-article.com/hearts/on_hearts.txt)
+V8, Brian Berns' F# continuation of Gerald Berns' rule-based program,
+behind the arena example as the bot spec `kh`.  It compiles
+`Hearts.Heuristic` in place from a sibling worktree on the `Improvement`
+branch of `brianberns/Hearts` (`brianberns-Hearts-Improvement`, separate
+from `brianberns-Hearts` because `CfrShim` still builds against `master`,
+whose library API differs; override with `-p:HeartsRepo=...`).  Killer
+Hearts is Gerald Berns' copyright and Brian allows it here as a local
+practice opponent only: never vendored, never distributed built.  Unlike
+the Deep CFR model it runs entirely on this machine, so there is no
 server to be polite to.
 
 ```sh
-cd tournament/KhShim && dotnet build -c Release   # also needs python3
+# from the directory containing hearts-engine
+git -C brianberns-Hearts fetch origin Improvement:refs/remotes/origin/Improvement
+git -C brianberns-Hearts worktree add ../brianberns-Hearts-Improvement origin/Improvement
+git -C brianberns-Hearts-Improvement submodule update --init PlayingCards
+
+cd hearts-engine/tournament/KhShim && dotnet build -c Release
 export KH_SHIM="dotnet $PWD/bin/Release/net10.0/KhShim.dll"
 cargo run --release --all-features --example arena -- --games 40 kh kh kh kh
 ```
@@ -99,21 +109,20 @@ environment of `pueue add`).
 The four-`kh` table above is the check: the engine is deterministic, so the
 arena must print `0.000±0.000` in every constant-sum column.
 
-**Rules.**  Killer Hearts lets the Q♠ break hearts; this crate and the
-Hearts Bot Arena do not.  Brian patches the Visual Basic source for the
-arena in three places (`ARENA_PATCHES` in `KHearts/Transpiler/vb2rs.py`),
-but neither that source nor the Rust he generates from it is published.
-`std1.py` makes the same three edits to the generated `Playing.g.cs` at
-build time, into `obj/`, and fails the build if any no longer matches
-exactly once; the shim itself keeps hearts unbroken after a bare Q♠.  The
-example panics, printing the request, if the engine ever answers with an
-illegal card.
+**Rules.**  V8 takes the rules as data, so nothing is patched at build
+time (`python3` is not needed).  The shim asks for the arena's rules
+(only a heart breaks hearts; a moon always adds 26 to the others), with
+one difference: a tied low score ends the game as a shared win, because
+that is how this crate's games end.  V8's player is a pure function of
+Brian's `InformationSet`, rebuilt on each request by replaying the
+public plays through his own library (as `CfrShim` does).  The example
+panics, printing the request, if the engine ever answers with an illegal
+card.
 
-**What it is not.**  The port in the clone is Killer Hearts V7.1 and the
-arena's entry says V8, and each seat is rebuilt from its own view on every
-request (Brian measures that one-seat player at 99.98% agreement with an
-exact four-seat table).  It is a strong shooting field we did not build,
-not a copy of the bot on the site.
+**What it is not.**  V8 is the program Brian names as his Hearts Bot
+Arena entry, checked out here at one commit (`0d66fc9`) of a moving
+branch, so it is not guaranteed to be the build on the site.  It is a
+strong shooting field we did not build.
 
 Protocol, in Killer Hearts' own numbering (seats West, North, East, South
 = 0–3; directions left, right, across, hold = 0–3; card

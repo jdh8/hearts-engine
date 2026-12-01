@@ -128,6 +128,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   −0.004 (−7.5 SE), and `against` +0.002±0.001 (+2.0 SE) — the moons
   it was meant to stop did not fall.  The knob is deleted and never
   shipped.
+- **The `kh` field is Killer Hearts V8 (2026-12-01).**  Replaced the C#
+  shim (`KhShim.csproj`, `Program.cs`) over V7.1 (`KHearts/KHearts`) and
+  its build-time patcher `std1.py` with an F# shim (`KhShim.fsproj`,
+  `Program.fs`) over Brian Berns' `Hearts.Heuristic` on `Improvement`
+  (`0d66fc9`, sibling worktree `brianberns-Hearts-Improvement`; Gerald
+  Berns' copyright, compiled in place as a local practice opponent
+  only).  V8 takes the arena's rules as data (only a heart breaks
+  hearts; a moon always adds 26 to the others; a tied low score ends as
+  a shared win), so nothing is patched and `python3` is no longer
+  needed; each request replays the public plays into Brian's
+  `InformationSet`.  The wire protocol, `examples/arena.rs` and
+  `KH_SHIM` are unchanged.  Seed 21: four `kh` seats over 300 game
+  blocks print `0.000±0.000` in every constant-sum column and complete a
+  moon on 0.030 of rounds a seat (V7.1: 0.035–0.041); one `kh` against
+  three `greedy` wins 0.664±0.013 (V7.1: 0.637); three `kh` against one
+  `greedy` moon on 0.036–0.041; about 35,000 rounds, no illegal card;
+  60-block preview of `mc:1024,win=true,rstop=true` against three `kh`
+  wins 0.252±0.025 (V7.1 preview: 0.258±0.025).  The `kh-rstop` verdict
+  of 2026-12-01 (+6.5 SE on `win`) was read against V7.1, so V8 runs are
+  not paired with it (`kh8-rstop`, seed 21, is queued for the V8
+  baseline).
 - **Arena-gap P7, `rstop` against three Killer Hearts: passes
   (2026-12-01).**  At `mc:1024` win-only, 2000 game blocks, seed 21,
   paired: `win` +0.025±0.004 (+6.5 SE), `rank` +0.108 (+10.7 SE),

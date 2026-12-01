@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Sibling checkout of the Improvement branch of
+         https://github.com/brianberns/Hearts (compiled in place, never
+         vendored or redistributed: Killer Hearts is a local practice
+         opponent only). Override with -p:HeartsRepo=/path/to/checkout -->
+    <HeartsRepo Condition="'$(HeartsRepo)' == ''">$(MSBuildThisFileDirectory)../../../brianberns-Hearts-Improvement</HeartsRepo>
+    <Kh>$(HeartsRepo)/Hearts.Heuristic</Kh>
+    <!-- His Directory.Build.props pins FSharp.Core for the library; match it. -->
+    <DisableImplicitFSharpCoreReference>true</DisableImplicitFSharpCoreReference>
+  </PropertyGroup>
+
+  <!-- The engine and its player, without Hearts.Heuristic's own Program.fs
+       (a tournament that runs at startup). -->
+  <ItemGroup>
+    <Compile Include="$(Kh)/KillerEngine/Basics.fs" />
+    <Compile Include="$(Kh)/KillerEngine/Table.fs" />
+    <Compile Include="$(Kh)/KillerEngine/OppHands.fs" />
+    <Compile Include="$(Kh)/KillerEngine/Analysis.fs" />
+    <Compile Include="$(Kh)/KillerEngine/Decision.fs" />
+    <Compile Include="$(Kh)/KillerEngine/Scripts.fs" />
+    <Compile Include="$(Kh)/KillerEngine/Select.fs" />
+    <Compile Include="$(Kh)/KillerEngine/Play.fs" />
+    <Compile Include="$(Kh)/KillerEngine/Pass.fs" />
+    <Compile Include="$(Kh)/Killer.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(HeartsRepo)/Hearts/Hearts.fsproj" />
+    <PackageReference Include="FSharp.Core" Version="11.0.101" />
+  </ItemGroup>
+
+</Project>
