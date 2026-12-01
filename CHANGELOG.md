@@ -186,6 +186,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (−11.2 SE), `not-last` −10.7 SE, `rank` −8.3 SE, own moons +0.004
   (+8.8 SE).  It gambles places for wins that do not come; the knob is
   deleted and never shipped.
+- `scripts/arena-export.py standings` fits each seat's win chance from
+  stdin `hands` lines as a maximum-likelihood softmax over mid-game
+  running totals with temperature A + B × (100 − highest total),
+  printing both parameters, log-likelihood per hand, and predicted
+  against observed decile win rates.  Kept to reproduce arena-gap P7's
+  `kh8-wp` fit (failed its gate); no engine code reads it.
 - **Arena-gap P7, the low heart over `rstop` against three Killer Hearts
   V8: null (2026-12-02).**  Restored `HeuristicConfig::low_heart`
   (arena `lowh=N`) for this one run after the greedy probe (`against`

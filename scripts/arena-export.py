@@ -10,6 +10,7 @@ replays each hand through the real rules.
     scripts/arena-export.py hands DIR     # one line per hand, on stdout
     scripts/arena-export.py fuel  DIR     # what each bot burns per hand
     scripts/arena-export.py targets BOT:VERSION < hands   # its pooled outcomes
+    scripts/arena-export.py standings < hands   # fit a win chance to the totals
 
 DIR holds `pages/FIRSTID.json.gz` (full pages, never refetched), `tail.json.gz`
 (the last, partial page, refetched every run) and `cursor`.  A hand's line is
@@ -26,6 +27,7 @@ import argparse
 import glob
 import gzip
 import json
+import math
 import os
 import sys
 import time
@@ -196,6 +198,57 @@ def targets(args):
     rate("  hold hands", "hold moons against", "hold hands", 1 / 3)
 
 
+def standings(_args):
+    """Fit the chance each seat wins from the totals after a hand that
+    did not end the game (arena-gap P7's `kh8-wp`), as a softmax over the
+    totals at temperature A + B * (100 - highest total).  Maximum
+    likelihood over `hands` lines on stdin, tables with a house bot left
+    out, then predicted against observed by decile of the prediction."""
+    games = {}
+    for line in sys.stdin:
+        f = line.split()
+        if not HOUSE & {bot.split(":")[0].lower() for bot in f[3:7]}:
+            games.setdefault(f[0], []).append(tuple(int(a) + int(b) for a, b in zip(f[7:11], f[20:24])))
+    rows = {}  # (totals, winner's share by seat) -> count
+    for totals in games.values():
+        final = totals[-1]
+        if max(final) < 100:
+            continue  # the export caught it unfinished
+        share = tuple((total == min(final)) / final.count(min(final)) for total in final)
+        for after in totals[:-1]:
+            if max(after) < 100:  # the site plays a tied finish on; the engine does not
+                rows[after, share] = rows.get((after, share), 0) + 1
+
+    def chances(after, a, b):
+        tau = a + b * (100 - max(after))
+        weights = [math.exp((min(after) - total) / tau) for total in after]
+        return [weight / sum(weights) for weight in weights]
+
+    def likelihood(a, b):
+        return sum(
+            count * sum(won * math.log(p) for won, p in zip(share, chances(after, a, b)) if won)
+            for (after, share), count in rows.items()
+        )
+
+    a, b, da, db = 8.0, 0.2, 1.0, 0.02
+    best = likelihood(a, b)
+    while da > 0.001:  # coordinate ascent; the surface has one smooth peak
+        for step_a, step_b in ((da, 0), (-da, 0), (0, db), (0, -db)):
+            while (trial := likelihood(a + step_a, b + step_b)) > best:
+                a, b, best = a + step_a, b + step_b, trial
+        da, db = da / 2, db / 2
+    hands = sum(rows.values())
+    print(f"{len(games)} games, {hands} hands that did not end one, no house bot")
+    print(f"tau = {a:.2f} + {b:.4f} * (100 - highest total); log-likelihood {best / hands:.4f} a hand (level: {math.log(0.25):.4f})")
+    deciles = [[0, 0.0, 0.0] for _ in range(10)]
+    for (after, share), count in rows.items():
+        for p, won in zip(chances(after, a, b), share):
+            cell = deciles[min(9, int(p * 10))]
+            cell[0], cell[1], cell[2] = cell[0] + count, cell[1] + count * p, cell[2] + count * won
+    for n, predicted, won in deciles:
+        print(f"predicted {predicted / n:.3f}  observed {won / n:.3f}  seats {n}")
+
+
 COLUMNS = ["games", "hands", "win", "pass hands", "hold hands", "plain hands", "plain points"] + [
     f"{kind}moons {who}" for kind in ("", "pass ", "hold ") for who in ("own", "against")
 ]
@@ -207,8 +260,9 @@ def main():
     for name in ("fetch", "hands", "fuel"):
         commands.add_parser(name).add_argument("dir")
     commands.add_parser("targets").add_argument("bot")
+    commands.add_parser("standings")
     args = parser.parse_args()
-    {"fetch": fetch, "hands": hands, "fuel": fuel, "targets": targets}[args.command](args)
+    {"fetch": fetch, "hands": hands, "fuel": fuel, "targets": targets, "standings": standings}[args.command](args)
 
 
 if __name__ == "__main__":
