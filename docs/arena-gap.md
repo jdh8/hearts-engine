@@ -179,7 +179,7 @@ rating (2320 → 2327).
 | P0 | attempt census on site games | `arena/` stderr + a script | measured on 1,500 games |
 | P1 | anti-feed pass, priced against shooters | pass policy | null (2026-11-25); knob deleted |
 | P2 | the moon bar against real defenders | selection rule | calibrated; unanimous bar fails the local gate (`win` −12.9 SE), unpriced on the site |
-| P3 | closing the last hand | win-only payoff | unbuilt |
+| P3 | closing the last hand | win-only payoff | fitted mid-game win model fails on `kh` (2026-12-02, `win` +0.9 SE, `points` −11.2 SE); knob deleted |
 | P4 | paired practice games | instrument | needs the owner's leave |
 | P5 | calibrated defenders | instrument, then rollout defenders | stages 0–1 done (2026-11-26); stage 2: trigger null, `stop=true` field within 0.004 of target, two stop fields queued |
 | P6 | clean-room behaviours B1–B4 | pass policy, shot gate, defenders | built 2026-11-26, all off; unpriced |
@@ -1179,6 +1179,96 @@ bottom (`not-last`), not wins, and the instrument leg was −0.9 SE on
 None of the three passes. `stop` is the one that names something: a
 defence that removes a ninth of the moons against us and does not move
 `win` says those moons were not what kept us behind the `kh` seats.
+
+#### A mid-game value that reads the scoreboard (built 2026-12-01, fails 2026-12-02)
+
+The `kh8` screens ended with us out-scoring three Killer Hearts by about
+0.20 `points` a deal and winning 0.222 to their 0.259. Under `win=true`
+a finished rollout pays a win probability (1/k or 0), but an unfinished
+one still pays `0.5 + margin/24`, which is not a probability and does
+not look at the totals: 13 points landing on the leader are worth the
+same as 13 on the seat already out of it, and a round is worth the same
+far ahead as far behind.
+
+`MonteCarloBot::win_model` (arena knob `wp=BOOL`, off by default, inert
+without `win`) makes an unfinished rollout pay the chance of winning
+from the post-round totals: a softmax, each seat weighted
+`exp(−total/τ)`, with `τ = 7.6 + 0.195·(target − highest total)`. Two
+parameters, no table.
+
+The fit (`scripts/arena-export.py standings < hands.txt`) is maximum
+likelihood over 57,324 site games with no house bot, 475,295 hands that
+did not end a game. Log-likelihood is −1.0242 a hand against −1.3863 for
+a level guess; ten free temperatures by 10-point bucket of
+distance-to-target reach the same −1.0242, so the line loses nothing.
+Calibration by decile of the prediction (worst cell off by 0.019):
+
+| predicted | observed |
+| ---: | ---: |
+| 0.040 | 0.042 |
+| 0.150 | 0.147 |
+| 0.251 | 0.246 |
+| 0.339 | 0.337 |
+| 0.445 | 0.450 |
+| 0.544 | 0.563 |
+| 0.648 | 0.659 |
+| 0.750 | 0.748 |
+| 0.850 | 0.844 |
+| 0.952 | 0.951 |
+
+One caveat: the site plays a tied finish on past 100 and the engine does
+not; hands after any total reached 100 are left out of the fit (about
+1,400).
+
+What the formula changes in the search: an opponent's points count in
+proportion to that opponent's own chance of winning; a moon that would
+end the game with someone else ahead pays 0, and a shot from behind is
+worth more than one from in front; the value is convex when trailing and
+concave when leading.
+
+The prior is against it. At a level table the model moves about 0.008 a
+point of margin, five times flatter than `/24` (0.042) and level with
+the old `/112` (0.009), which lost `rank` by 6 SE to `/24` in placement mode against
+`greedy` ([improvement-review.md](improvement-review.md)). The 0.2.0
+hand-built standings model tied `/24` on `rank` and read `win` +1.9 SE.
+Moving the band centre to 0.25 under `win` was null (−1.3 and −1.0 SE).
+What is new here is the asymmetry between opponents and a fitted, not
+hand-built, curve.
+
+Same B, field, blocks and seed as the three screens above:
+
+```console
+B="mc:1024,win=true,rstop=true"
+export KH_SHIM="$HOME/.dotnet/dotnet $PWD/tournament/KhShim/bin/Release/net10.0/KhShim.dll"
+scripts/queue-ab.sh kh8-wp --games 2000 --seed 21 --ab $B,wp=true $B kh kh kh
+```
+
+**Gate, declared before the run:** `win` ≥ +2 SE earns a 6,000-block
+confirm against three `kh` at seed 22 and a 2,000-block leg over `rstop`
+on the instrument that must hold `win` ≥ −2 SE. Anything less and the
+knob is deleted, with this section kept as the record. Read `moons` and
+`against` beside it: the model changes when we shoot. If it ships to
+`arena/`, the Governor's worst costs are re-measured first (four `exp` a
+rollout in wasm).
+
+Smoke (not a verdict): 60 game blocks of
+`mc:128,win=true,wp=true − mc:128,win=true` against three `greedy`, seed
+3, read `win` +0.031 ± 0.035 (+0.9 SE).
+
+**Result, `kh8-wp` (2026-12-02): fails the gate (`win` +0.9 SE).**
+`B,wp=true − B`, same B, field, blocks and seed.
+
+| `win` | `rank` | `not-last` | `points` | `moons` | `against` |
+| --- | --- | --- | --- | --- | --- |
+| +0.0053 ± 0.0056 (+0.9 SE) | −0.114 ± 0.014 (−8.3 SE) | −0.064 ± 0.006 (−10.7 SE) | −0.417 ± 0.037 (−11.2 SE) | +0.0036 ± 0.0004 (+8.8 SE) | −0.0052 ± 0.0012 (−4.4 SE) |
+
+The prior held. The model gives away 0.42 points a deal and about a
+ninth of a place (`rank`), and buys no wins for it. Own moons rise by
+almost half (0.008 → 0.012 a round): it shoots more, as the formula
+said it would, and the extra shots and the flatter margin cost more
+than they win. The knob (`MonteCarloBot::win_model`, arena `wp`) is
+deleted; the confirm and instrument legs are not run. P3 has no live
+arm.
 
 ## Sequencing
 

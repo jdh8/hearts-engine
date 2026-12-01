@@ -177,6 +177,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   seed 21, paired: `win` +0.001±0.001 (+0.5 SE), `not-last` +2.2 SE,
   `points` +0.026 a deal (+2.8 SE), own moons −0.0004 (−2.6 SE).  It
   cuts losing shots, which buys places but not wins; `bar` stays unset.
+- **Arena-gap P7, a fitted win-probability mid-game value over `rstop`
+  against three Killer Hearts V8: fails the gate (2026-12-02).**  An
+  experimental knob paid an unfinished win-only rollout a softmax
+  P(win) over the post-round totals, fitted to 57,000 site games,
+  instead of `0.5 + margin/24`.  `kh8-wp`, 2000 game blocks, seed 21,
+  paired: `win` +0.005±0.006 (+0.9 SE), `points` −0.42 a deal
+  (−11.2 SE), `not-last` −10.7 SE, `rank` −8.3 SE, own moons +0.004
+  (+8.8 SE).  It gambles places for wins that do not come; the knob is
+  deleted and never shipped.
 - **Arena-gap P7, `rstop` against three Killer Hearts: passes
   (2026-12-01).**  At `mc:1024` win-only, 2000 game blocks, seed 21,
   paired: `win` +0.025±0.004 (+6.5 SE), `rank` +0.108 (+10.7 SE),
